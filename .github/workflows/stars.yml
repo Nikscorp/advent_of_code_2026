@@ -15,10 +15,10 @@ jobs:
   readme:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main # reruns would otherwise reuse the old SHA and an old fetched_at
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       # No actions/cache on purpose: the private leaderboard lists other members.
@@ -29,7 +29,7 @@ jobs:
           AOC_SESSION: ${{ secrets.AOC_SESSION }}
           AOC_USER_ID: ${{ secrets.AOC_USER_ID }}
           AOC_USER_AGENT: ${{ secrets.AOC_USER_AGENT }}
-      - uses: stefanzweifel/git-auto-commit-action@v5
+      - uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore: update README stars"
           file_pattern: README.md .aoc/stars.json
