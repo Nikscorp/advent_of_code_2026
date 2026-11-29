@@ -1,0 +1,16 @@
+# AoC asks not to redistribute puzzle inputs or puzzle text:
+# https://adventofcode.com/about#faq_copying
+days/**/input*.txt
+days/**/puzzle.md
+
+# downloaded pages, inputs, leaderboard and submission log
+.cache/
+
+.DS_Store
+.vscode/
+.idea/
+*.test
+*.prof
+
+# local settings with 1Password references
+.env.local

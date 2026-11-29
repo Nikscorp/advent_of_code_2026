@@ -1,0 +1,22 @@
+version: "2"
+linters:
+  default: standard
+  enable:
+    - gocritic
+    - misspell
+    - perfsprint
+    - prealloc
+    - unconvert
+    - usestdlibvars
+  settings:
+    errcheck:
+      # Best-effort cleanup and terminal output in a personal CLI.
+      exclude-functions:
+        - (*os.File).Close
+        - (*os.File).Write
+        - (io.ReadCloser).Close
+        - os.Remove
+    gocritic:
+      disabled-checks: [ifElseChain, singleCaseSwitch]
+formatters:
+  enable: [gofumpt, goimports]
