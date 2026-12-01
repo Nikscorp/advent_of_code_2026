@@ -7,9 +7,9 @@
 My Go solutions for [Advent of Code 2026](https://adventofcode.com/2026): 12 puzzles, December 1–12.
 
 <!-- aoc:badges -->
-![stars ⭐](https://img.shields.io/badge/stars%20%E2%AD%90-0%2F24-f5c518?style=for-the-badge) ![days completed](https://img.shields.io/badge/days%20completed-0%2F12-009900?style=for-the-badge) ![unlocked](https://img.shields.io/badge/unlocked-0%2F12-0f0f23?style=for-the-badge) ![Go](https://img.shields.io/badge/Go-1.27-00add8?style=for-the-badge)
+![stars ⭐](https://img.shields.io/badge/stars%20%E2%AD%90-2%2F24-f5c518?style=for-the-badge) ![days completed](https://img.shields.io/badge/days%20completed-1%2F12-009900?style=for-the-badge) ![unlocked](https://img.shields.io/badge/unlocked-1%2F12-0f0f23?style=for-the-badge) ![Go](https://img.shields.io/badge/Go-1.27-00add8?style=for-the-badge)
 
-<code>············ 0%</code>
+<code>★··········· 8%</code>
 <!-- /aoc:badges -->
 
 [![CI](https://github.com/Nikscorp/advent_of_code_2026/actions/workflows/ci.yml/badge.svg)](https://github.com/Nikscorp/advent_of_code_2026/actions/workflows/ci.yml)
@@ -21,7 +21,7 @@ My Go solutions for [Advent of Code 2026](https://adventofcode.com/2026): 12 puz
 <!-- aoc:table -->
 | Day | Puzzle | Part 1 | Part 2 | Solution | Time (part 1 / part 2) |
 | :-: | :----- | :----: | :----: | :------: | ---------------------: |
-| 1 | 🔒 _Dec 1_ | | | | |
+| 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | [Go](days/day01/solution.go) · [notes](days/day01/README.md) | 69.9 µs / 69.0 µs |
 | 2 | 🔒 _Dec 2_ | | | | |
 | 3 | 🔒 _Dec 3_ | | | | |
 | 4 | 🔒 _Dec 4_ | | | | |
