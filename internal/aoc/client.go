@@ -49,6 +49,7 @@ func NewClient() (*Client, error) {
 	if err != nil {
 		return nil, err
 	}
+	LoadDotEnv(filepath.Join(root, ".env.local"))
 	ua := os.Getenv("AOC_USER_AGENT")
 	if ua == "" {
 		ua = defaultUserAgent
@@ -79,6 +80,29 @@ func FindRoot() (string, error) {
 			return "", errors.New("go.mod not found: run from inside the repository")
 		}
 		dir = parent
+	}
+}
+
+// LoadDotEnv sets the variables from a make-style env file (KEY=value per
+// line, # starts a comment, no quoting) that are not set yet. The Makefile
+// includes .env.local itself; this makes plain `go run ./cmd/aoc` see the same
+// settings instead of silently running without a session.
+func LoadDotEnv(path string) {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return
+	}
+	for line := range strings.Lines(string(b)) {
+		line, _, _ = strings.Cut(line, "#")
+		key, value, ok := strings.Cut(line, "=")
+		key = strings.TrimPrefix(strings.TrimSpace(key), "export ")
+		key = strings.TrimSpace(strings.TrimRight(key, ":? ")) // KEY := v, KEY ?= v
+		if !ok || key == "" {
+			continue
+		}
+		if _, set := os.LookupEnv(key); !set {
+			_ = os.Setenv(key, strings.TrimSpace(value))
+		}
 	}
 }
 

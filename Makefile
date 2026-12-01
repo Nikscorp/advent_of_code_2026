@@ -51,7 +51,7 @@ readme: ## refresh stars and the results table in README.md
 reddit: ## top r/adventofcode posts for a day (needs Reddit API access)
 	@$(AOC) reddit $(DAYF)
 
-status: ## unlock times and progress
+status: ## stars (refreshed from the leaderboard), unlock times, progress
 	@$(AOC) status
 
 lint: ## golangci-lint (needs v2.13+ for Go 1.27)

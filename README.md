@@ -71,8 +71,8 @@ days/day05/
 1. **Session cookie → 1Password.** Log in to adventofcode.com, copy the `session` cookie
    (Web Inspector → Storage → Cookies) and run `make session`: it moves the value from the clipboard
    to 1Password (`op://nivoynov-infra/advent-of-code/session`) without printing it. Then
-   `cp .env.local.example .env.local` (git-ignored): the Makefile loads it, and `cmd/aoc` reads the
-   cookie with `op read` on each run. `AOC_SESSION` or `~/.config/aoc/session` work too.
+   `cp .env.local.example .env.local` (git-ignored): the Makefile and `go run ./cmd/aoc` load it, and
+   `cmd/aoc` reads the cookie with `op read` on each run. `AOC_SESSION` or `~/.config/aoc/session` work too.
    AoC's automation rules ask for a contact in the `User-Agent`: set `AOC_USER_AGENT` in `.env.local`.
 2. **Star tracking.** Export `AOC_USER_ID`: your numeric id, the number in the
    [private leaderboard](https://adventofcode.com/2026/leaderboard/private) you own. Only your own star

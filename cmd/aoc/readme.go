@@ -171,7 +171,9 @@ type benchFile struct {
 	Parts map[string]benchResult `json:"parts"`
 }
 
-var benchLine = regexp.MustCompile(`^Benchmark(Part\d)\S*\s+\d+\s+([\d.]+) ns/op(?:\s+(\d+) B/op\s+(\d+) allocs/op)?`)
+// Only BenchmarkPart1/BenchmarkPart2 (with an optional -GOMAXPROCS suffix) are
+// recorded: BenchmarkPart1Alt and friends must not overwrite the main result.
+var benchLine = regexp.MustCompile(`^Benchmark(Part\d)(?:-\d+)?\s+\d+\s+([\d.]+) ns/op(?:\s+(\d+) B/op\s+(\d+) allocs/op)?`)
 
 func cmdBench(c *aoc.Client, day int, _ *flag.FlagSet) error {
 	if err := scaffolded(c, day); err != nil {
@@ -293,10 +295,29 @@ func fmtBytes(n int64) string {
 
 // --- status ---
 
+var statusOffline *bool
+
+func setupStatus(fs *flag.FlagSet) {
+	statusOffline = fs.Bool("offline", false, "do not contact adventofcode.com, show stars.json as is")
+}
+
+// cmdStatus refreshes the stars from the leaderboard like `readme` (at most
+// every 15 minutes), so it is the authoritative "is this day solved?" check.
 func cmdStatus(c *aoc.Client, _ int, _ *flag.FlagSet) error {
 	p, err := c.LoadProgress()
 	if err != nil {
 		return err
+	}
+	if !*statusOffline {
+		before := p.FetchedAt
+		if p, err = c.RefreshProgress(p); err != nil {
+			fmt.Fprintf(os.Stderr, "warning: leaderboard: %v (showing .aoc/stars.json)\n", err)
+		}
+		if !p.FetchedAt.Equal(before) {
+			if err := c.SaveProgress(p); err != nil {
+				return err
+			}
+		}
 	}
 	stars := p.Days
 	fmt.Printf("Advent of Code %d — %d⭐  %s\n\n", aoc.Year, stars.Total(), progressBar(stars))

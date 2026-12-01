@@ -12,15 +12,15 @@ const example = {{.Example}}
 
 func TestPart1(t *testing.T) {
 	check(t, part1, []testCase{
-		{name: "example", input: example, want: {{.Want1}}}, // FIXME: verify
-		{name: "real", real: true, want: nil},               // FIXME: accepted answer
+		{name: "example", input: example, want: {{.Want1}}}, // FIXME: verify against the puzzle
+		{name: "real", real: true, want: nil},               // your accepted answer, as a regression test
 	})
 }
 
 func TestPart2(t *testing.T) {
 	check(t, part2, []testCase{
-		{name: "example", input: example, want: nil}, // FIXME
-		{name: "real", real: true, want: nil},        // FIXME: accepted answer
+		{name: "example", input: example, want: nil}, // FIXME: part 2 example answer
+		{name: "real", real: true, want: nil},        // your accepted answer, as a regression test
 	})
 }
 

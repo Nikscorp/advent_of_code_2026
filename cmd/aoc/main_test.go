@@ -99,3 +99,20 @@ func TestResolveDay(t *testing.T) {
 		}
 	}
 }
+
+func TestBenchLine(t *testing.T) {
+	for line, want := range map[string]string{
+		"BenchmarkPart1-10    	   14485	     81574 ns/op	   90520 B/op	      62 allocs/op": "Part1",
+		"BenchmarkPart2    	   14485	     81574 ns/op":                                     "Part2",
+		"BenchmarkPart1Alt-10 	   14485	     81574 ns/op	   90520 B/op	      62 allocs/op": "",
+		"BenchmarkPart2Alt    	   14485	     81574 ns/op":                                  "",
+	} {
+		got := ""
+		if m := benchLine.FindStringSubmatch(line); m != nil {
+			got = m[1]
+		}
+		if got != want {
+			t.Errorf("%q: got %q, want %q", line, got, want)
+		}
+	}
+}

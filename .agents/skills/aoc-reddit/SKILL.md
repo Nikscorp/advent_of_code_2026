@@ -7,8 +7,8 @@ description: Show the most popular r/adventofcode posts and memes for an Advent 
 
 ## Spoiler gate (hard stop)
 
-Reddit is full of spoilers. Before **any** search, fetch or API call, run `go run ./cmd/aoc status`
-(or read `.aoc/stars.json`). If the day does not have both stars, stop: say the digest unlocks after
+Reddit is full of spoilers. Before **any** search, fetch or API call, run `make status` (it refreshes
+the stars from the leaderboard; `.aoc/stars.json` alone can be stale). If the day does not have both stars, stop: say the digest unlocks after
 part 2, and do nothing else for that day. There is no override: if the owner insists, point them to
 `aoc-hint` instead.
 

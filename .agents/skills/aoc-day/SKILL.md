@@ -16,9 +16,12 @@ description: Prepare an Advent of Code 2026 day for solving - scaffold days/dayN
    - If there are several examples with separate answers, add one test case per example
      (`example2`, …). Copy the examples verbatim from the puzzle.
    - Answers that are numbers stay untyped constants (`want: 143`); text answers are strings.
-4. After part 1 is accepted (the owner says so, or `puzzle.md` shows one "Your puzzle answer was"):
-   run `make puzzle DAY=N`, then fill the part 2 example `want` the same way, and put the accepted
-   part 1 answer into the `real` case of `TestPart1` only if the owner asks.
+   - Delete the `// FIXME` comment of every case you checked or filled: a FIXME that outlives the
+     check is noise the owner has to clean up later.
+4. After part 1 is accepted (the owner says so, or `make status` shows ⭐ for the day; `puzzle.md`
+   only shows "Your puzzle answer was" after it is re-downloaded): run `make puzzle DAY=N`, then fill
+   the part 2 example `want` the same way, and put the accepted part 1 answer into the `real` case of
+   `TestPart1` only if the owner asks.
 5. Run `make test DAY=N`. Example tests are expected to **fail** before the owner solves them: that is
    the point. Report only: title, how many examples, what you put in the tests.
 

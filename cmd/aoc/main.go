@@ -41,7 +41,7 @@ func main() {
 		{name: "bench", args: "[-day N] [-part P]", help: "benchmark a day, store results in bench.json and the day README", run: cmdBench, setup: setupPart},
 		{name: "readme", args: "[-offline]", help: "refresh stars, badges and the results table in README.md", run: cmdReadme, setup: setupReadme, noDay: true},
 		{name: "reddit", args: "[-day N] [-limit K]", help: "top r/adventofcode posts and memes for a day (needs Reddit API access)", run: cmdReddit, setup: setupReddit},
-		{name: "status", help: "show unlock times and progress", run: cmdStatus, noDay: true},
+		{name: "status", args: "[-offline]", help: "refresh stars (max every 15 min), show unlock times and progress", run: cmdStatus, setup: setupStatus, noDay: true},
 	}
 
 	if len(os.Args) < 2 || os.Args[1] == "help" || os.Args[1] == "-h" || os.Args[1] == "--help" {
