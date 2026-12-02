@@ -1,6 +1,6 @@
 ---
 name: aoc-review
-description: Review the owner's Advent of Code 2026 solution after they solved it - correctness, edge cases, complexity, idiomatic Go 1.27, faster or more elegant approaches, and something new to learn. Use when the owner says "review day N", "code review", "можно лучше?", "сделай ревью", "how would you solve it", or asks for an optimised or alternative version of a solved day.
+description: Review the owner's Advent of Code 2026 solution after they solved it - simpler, clearer or faster approaches with example code, complexity, idiomatic Go 1.27, real correctness bugs, and something new to learn. Use when the owner says "review day N", "code review", "можно лучше?", "сделай ревью", "how would you solve it", or asks for an optimised or alternative version of a solved day.
 ---
 
 # Review a solved day
@@ -29,29 +29,45 @@ part 2 (not even "this will come in handy later").
 - Look at the real input's shape (`wc -l`, the number ranges, grid size) because complexity depends on it.
   Do not paste the input.
 
+## What the owner wants from a review
+
+This is Advent of Code, not production code. The owner wants to know how to make the solution
+**simpler, clearer or faster**, shown with example code, not a list of defensive-programming nits.
+
+- **Never mention malformed-input issues**: characters outside the puzzle's alphabet, CRLF, empty
+  input, missing validation, "what if the input contains X". Not even as a footnote. The input is
+  whatever the puzzle promises.
+- Report a correctness bug only when an input the puzzle allows (its statement, its examples, the
+  real input's shape) gives a wrong answer, a crash or a hang.
+
 ## Review, in this order
 
-1. **Correctness.** Assumptions the code makes that the puzzle does not promise (input order,
-   uniqueness, negative numbers, a trailing newline, ties). Name the input that would break it.
+1. **Simpler and clearer.** The biggest win first: a different model of the problem (a formula, a
+   telescoping sum, a better data structure) that removes code; then duplicated branches, dead
+   computations, unclear names, magic numbers. Show the better version as code.
 2. **Complexity.** Time and memory in terms of the input size, with the actual numbers.
    Is there an asymptotically better approach? Name it and why it applies.
-3. **Go.** Idiomatic Go 1.27: `strings.Lines`/`SplitSeq`/`FieldsSeq`, `for range n`, `min`/`max`,
-   `slices`, `maps`, iterators, `strconv` over `fmt.Sscanf` in hot loops, `[N]T` arrays as map keys,
-   flat `[]byte` grids instead of `map[Point]`, preallocation. Repeated parsing between parts.
-4. **Speed.** Only changes that a benchmark would show. Where the time goes (allocations, maps,
-   recursion). Suggest one concrete experiment. Do not put a number on its effect ("2-3x faster")
-   unless you measured it; an unmeasured guess is a hypothesis and must be worded as one.
-5. **Learn something.** One idea, algorithm or library function worth remembering from this day,
+3. **Speed.** Only changes that a benchmark would show. Where the time goes (allocations, maps,
+   recursion). Do not put a number on an effect you did not measure; an unmeasured guess is a
+   hypothesis and must be worded as one.
+4. **Go.** Idiomatic Go 1.27: `strings.Lines`/`SplitSeq`/`FieldsSeq`, `for range n`, `min`/`max`,
+   `slices`, `maps`, iterators, `strconv` over `fmt.Sscanf` in hot loops, `[N]T` arrays as map keys
+   and lookup tables, flat `[]byte` grids instead of `map[Point]`, preallocation. Repeated parsing
+   between parts. Only the items that matter; fold the rest into the example code.
+5. **Correctness.** Only real bugs, as defined above. Usually this section is empty: then omit it.
+6. **Learn something.** One idea, algorithm or library function worth remembering from this day,
    with a link (Wikipedia, Go docs, a well-known write-up).
 
 ## Output
 
 A short list per section, each item with `file:line`. Mark severity: **bug**, **perf**, **style**, **idea**.
-Do not rewrite the file unless the owner asks. When asked for an alternative implementation of a
-**solved** part:
+Do not touch `solution.go` unless the owner asks. For the main suggestions, show example code of
+the better solution (solved parts only): a short snippet inline, or a full version in `alt.go`.
+For an alternative implementation of a **solved** part:
 
-- Put it in a new file `days/dayNN/alt.go` (`part1Alt`, and `part2Alt` only if part 2 is solved).
-  Add `TestPart1Alt` (same cases as `TestPart1`) and `BenchmarkPart1Alt`.
+- Put it in a new file `days/dayNN/alt.go` (`part1Alt`, and `part2Alt` only if part 2 is solved;
+  more variants get descriptive suffixes). Add `TestPart1Alt` (same cases as `TestPart1`) and
+  `BenchmarkPart1Alt`, in `alt_test.go`.
 - Compare with `go test ./days/dayNN -run '^$' -bench 'Part1' -benchmem -count 3`, which writes
   nothing. `make bench` records only `BenchmarkPartN` into `bench.json` and the day README, so it is
   for the owner's solution, not for comparisons.

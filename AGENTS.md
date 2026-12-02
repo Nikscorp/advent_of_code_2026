@@ -65,6 +65,9 @@ and reads the leaderboard at most every 15 minutes. Do not loop over requests, d
 
 - Go 1.27 idioms: `strings.Lines`/`strings.SplitSeq`/`FieldsSeq`, `for range n`, `min`/`max`,
   `slices`/`maps`, iterators, `b.Loop()` in benchmarks.
+- Reviews are about simpler, clearer or faster solutions with example code. Never mention
+  malformed-input issues (unexpected characters, CRLF, empty input, validation): this is AoC, the
+  input is what the puzzle promises.
 - Prefer clarity first, then speed. A review should say the asymptotic complexity and whether a
   meaningfully better approach exists; micro-optimisations only with a benchmark (`make bench`).
 - Keep each day self-contained. Shared helpers only when the owner asks for them.
