@@ -56,6 +56,13 @@ Each day exports `part1(input string) any` and `part2(input string) any`. The in
 trimmed. Tests are table tests: a `nil` want skips the case, `real: true` runs on `input.txt`
 (skipped in CI, where it does not exist).
 
+## Git
+
+- A commit is always followed by `git push` in the same step, no separate ask.
+- CI pushes `chore: update README stars` commits to `main`, so a push is often rejected: `git pull --rebase`,
+  resolve the conflicts yourself and push. In generated files (`README.md`, `.aoc/stars.json`) keep the newer
+  state (more stars, later `fetched_at`) or regenerate with `make readme`. A conflict in solving code: ask.
+
 ## Network etiquette (adventofcode.com)
 
 Use the `aoc` CLI, never raw curl: it caches inputs forever, sends the repo User-Agent, refuses locked days
