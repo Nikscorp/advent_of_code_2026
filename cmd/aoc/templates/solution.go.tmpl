@@ -3,7 +3,7 @@ package main
 import "strings"
 
 func part1(input string) any {
-	for line := range strings.Lines(input) {
+	for line := range strings.SplitSeq(input, "\n") {
 		_ = line
 	}
 
