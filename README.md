@@ -7,9 +7,9 @@
 My Go solutions for [Advent of Code 2026](https://adventofcode.com/2026): 12 puzzles, December 1–12.
 
 <!-- aoc:badges -->
-![stars ⭐](https://img.shields.io/badge/stars%20%E2%AD%90-8%2F24-f5c518?style=for-the-badge) ![days completed](https://img.shields.io/badge/days%20completed-4%2F12-009900?style=for-the-badge) ![unlocked](https://img.shields.io/badge/unlocked-6%2F12-0f0f23?style=for-the-badge) ![Go](https://img.shields.io/badge/Go-1.27-00add8?style=for-the-badge)
+![stars ⭐](https://img.shields.io/badge/stars%20%E2%AD%90-10%2F24-f5c518?style=for-the-badge) ![days completed](https://img.shields.io/badge/days%20completed-5%2F12-009900?style=for-the-badge) ![unlocked](https://img.shields.io/badge/unlocked-7%2F12-0f0f23?style=for-the-badge) ![Go](https://img.shields.io/badge/Go-1.27-00add8?style=for-the-badge)
 
-<code>★★★★········ 33%</code>
+<code>★★★★★······· 41%</code>
 <!-- /aoc:badges -->
 
 [![CI](https://github.com/Nikscorp/advent_of_code_2026/actions/workflows/ci.yml/badge.svg)](https://github.com/Nikscorp/advent_of_code_2026/actions/workflows/ci.yml)
@@ -25,9 +25,9 @@ My Go solutions for [Advent of Code 2026](https://adventofcode.com/2026): 12 puz
 | 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ | [Go](days/day02/solution.go) · [notes](days/day02/README.md) | 15.1 µs / 12.2 µs |
 | 3 | [Foggy Forest](https://adventofcode.com/2026/day/3) | ⭐ | ⭐ | [Go](days/day03/solution.go) · [notes](days/day03/README.md) | 127.1 µs / 32.0 ms |
 | 4 | [Perilous Pier](https://adventofcode.com/2026/day/4) | ⭐ | ⭐ | [Go](days/day04/solution.go) · [notes](days/day04/README.md) | 136.2 µs / 359.0 µs |
-| 5 | [Day 5](https://adventofcode.com/2026/day/5) |   |   |   |   |
+| 5 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | ⭐ | ⭐ | [Go](days/day05/solution.go) · [notes](days/day05/README.md) | 5.9 µs / 2.1 ms |
 | 6 | [Day 6](https://adventofcode.com/2026/day/6) |   |   |   |   |
-| 7 | 🔒 _Dec 7_ | | | | |
+| 7 | [Day 7](https://adventofcode.com/2026/day/7) |   |   |   |   |
 | 8 | 🔒 _Dec 8_ | | | | |
 | 9 | 🔒 _Dec 9_ | | | | |
 | 10 | 🔒 _Dec 10_ | | | | |
