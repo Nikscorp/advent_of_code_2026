@@ -26,8 +26,8 @@ My Go solutions for [Advent of Code 2026](https://adventofcode.com/2026): 12 puz
 | 3 | [Foggy Forest](https://adventofcode.com/2026/day/3) | ⭐ | ⭐ | [Go](days/day03/solution.go) · [notes](days/day03/README.md) | 127.1 µs / 32.0 ms |
 | 4 | [Perilous Pier](https://adventofcode.com/2026/day/4) | ⭐ | ⭐ | [Go](days/day04/solution.go) · [notes](days/day04/README.md) | 136.2 µs / 359.0 µs |
 | 5 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | ⭐ | ⭐ | [Go](days/day05/solution.go) · [notes](days/day05/README.md) | 5.9 µs / 2.1 ms |
-| 6 | [Day 6](https://adventofcode.com/2026/day/6) | ⭐ |   |   |   |
-| 7 | [Day 7](https://adventofcode.com/2026/day/7) | ⭐ |   |   |   |
+| 6 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | ⭐ |   | [Go](days/day06/solution.go) · [notes](days/day06/README.md) |   |
+| 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | ⭐ |   | [Go](days/day07/solution.go) · [notes](days/day07/README.md) | 463.2 µs / 133.4 ms |
 | 8 | [Day 8](https://adventofcode.com/2026/day/8) |   |   |   |   |
 | 9 | 🔒 _Dec 9_ | | | | |
 | 10 | 🔒 _Dec 10_ | | | | |

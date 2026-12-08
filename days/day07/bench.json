@@ -1,0 +1,20 @@
+{
+  "parts": {
+    "part1": {
+      "ns_per_op": 463230,
+      "bytes_per_op": 309646,
+      "allocs_per_op": 1627,
+      "cpu": "Apple M1 Pro",
+      "go": "go1.27.4",
+      "date": "2026-12-08"
+    },
+    "part2": {
+      "ns_per_op": 133425120,
+      "bytes_per_op": 20107275,
+      "allocs_per_op": 10478,
+      "cpu": "Apple M1 Pro",
+      "go": "go1.27.4",
+      "date": "2026-12-08"
+    }
+  }
+}
