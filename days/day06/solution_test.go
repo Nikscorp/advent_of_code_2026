@@ -6,7 +6,6 @@ import (
 	"github.com/Nikscorp/advent_of_code_2026/internal/input"
 )
 
-// Auto-extracted from the puzzle page (first code block): double-check it.
 const example = `7-8
 6-9,8
 1-4,6
@@ -23,10 +22,8 @@ func TestPart1(t *testing.T) {
 }
 
 func TestPart2(t *testing.T) {
+	// No example case: the puzzle's example uses other anchors and asks for light 7, not 2026.
 	check(t, part2, []testCase{
-		// The example uses other anchors (1→11,20  2→10,22  3→12,20), where 7 lands at "12,22".
-		// part2(input) knows only the real anchors: to test the example, pass the anchors in.
-		{name: "example", input: example, want: nil},
 		{name: "real", real: true, want: nil}, // your accepted answer, as a regression test
 	})
 }
