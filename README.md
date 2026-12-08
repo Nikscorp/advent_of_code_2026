@@ -7,9 +7,9 @@
 My Go solutions for [Advent of Code 2026](https://adventofcode.com/2026): 12 puzzles, December 1–12.
 
 <!-- aoc:badges -->
-![stars ⭐](https://img.shields.io/badge/stars%20%E2%AD%90-12%2F24-f5c518?style=for-the-badge) ![days completed](https://img.shields.io/badge/days%20completed-5%2F12-009900?style=for-the-badge) ![unlocked](https://img.shields.io/badge/unlocked-8%2F12-0f0f23?style=for-the-badge) ![Go](https://img.shields.io/badge/Go-1.27-00add8?style=for-the-badge)
+![stars ⭐](https://img.shields.io/badge/stars%20%E2%AD%90-13%2F24-f5c518?style=for-the-badge) ![days completed](https://img.shields.io/badge/days%20completed-6%2F12-009900?style=for-the-badge) ![unlocked](https://img.shields.io/badge/unlocked-8%2F12-0f0f23?style=for-the-badge) ![Go](https://img.shields.io/badge/Go-1.27-00add8?style=for-the-badge)
 
-<code>★★★★★☆☆····· 50%</code>
+<code>★★★★★☆★····· 54%</code>
 <!-- /aoc:badges -->
 
 [![CI](https://github.com/Nikscorp/advent_of_code_2026/actions/workflows/ci.yml/badge.svg)](https://github.com/Nikscorp/advent_of_code_2026/actions/workflows/ci.yml)
@@ -27,7 +27,7 @@ My Go solutions for [Advent of Code 2026](https://adventofcode.com/2026): 12 puz
 | 4 | [Perilous Pier](https://adventofcode.com/2026/day/4) | ⭐ | ⭐ | [Go](days/day04/solution.go) · [notes](days/day04/README.md) | 136.2 µs / 359.0 µs |
 | 5 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | ⭐ | ⭐ | [Go](days/day05/solution.go) · [notes](days/day05/README.md) | 5.9 µs / 2.1 ms |
 | 6 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | ⭐ |   | [Go](days/day06/solution.go) · [notes](days/day06/README.md) |   |
-| 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | ⭐ |   | [Go](days/day07/solution.go) · [notes](days/day07/README.md) | 463.2 µs / 133.4 ms |
+| 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | ⭐ | ⭐ | [Go](days/day07/solution.go) · [notes](days/day07/README.md) | 463.2 µs / 133.4 ms |
 | 8 | [Day 8](https://adventofcode.com/2026/day/8) |   |   |   |   |
 | 9 | 🔒 _Dec 9_ | | | | |
 | 10 | 🔒 _Dec 10_ | | | | |
