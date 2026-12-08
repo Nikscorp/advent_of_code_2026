@@ -18,7 +18,7 @@ const example = `7-8
 func TestPart1(t *testing.T) {
 	check(t, part1, []testCase{
 		{name: "example", input: example, want: 6},
-		{name: "real", real: true, want: nil}, // your accepted answer, as a regression test
+		{name: "real", real: true, want: 849}, // your accepted answer, as a regression test
 	})
 }
 

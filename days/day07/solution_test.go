@@ -34,7 +34,7 @@ func TestPart2(t *testing.T) {
 			input: "A is at 0,0\nM is between A and P\nM is +4,+2 from P\nX is between M and P",
 			want:  "-6,-3",
 		},
-		{name: "real", real: true, want: nil}, // your accepted answer, as a regression test
+		{name: "real", real: true, want: "10066,19624"}, // your accepted answer, as a regression test
 	})
 }
 

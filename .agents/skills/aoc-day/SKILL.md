@@ -1,6 +1,6 @@
 ---
 name: aoc-day
-description: Prepare an Advent of Code 2026 day for solving - scaffold days/dayNN, download input and puzzle, move the puzzle's examples and expected example answers into solution_test.go. Use when the owner says "prepare day N", "set up today", "new day", "подготовь день", or after part 1 is accepted to pull in part 2. Never writes solving code.
+description: Prepare an Advent of Code 2026 day for solving - scaffold days/dayNN, download input and puzzle, move the puzzle's examples and expected example answers into solution_test.go. Use when the owner says "prepare day N", "set up today", "new day", "подготовь день", after part 1 is accepted to pull in part 2, or when committing a day ("commit day N", "закоммить день") - fills real-input tests with accepted answers, benchmarks, README, stars. Never writes solving code.
 ---
 
 # Prepare a day
@@ -21,9 +21,30 @@ description: Prepare an Advent of Code 2026 day for solving - scaffold days/dayN
 4. After part 1 is accepted (the owner says so, or `make status` shows ⭐ for the day; `puzzle.md`
    only shows "Your puzzle answer was" after it is re-downloaded): run `make puzzle DAY=N`, then fill
    the part 2 example `want` the same way, and put the accepted part 1 answer into the `real` case of
-   `TestPart1` only if the owner asks.
+   `TestPart1`.
 5. Run `make test DAY=N`. Example tests are expected to **fail** before the owner solves them: that is
    the point. Report only: title, how many examples, what you put in the tests.
+
+# Committing a solved part
+
+Whenever a day is committed (also "закоммить день N", half-solved days included), every accepted part
+must leave the repo complete. Before `git commit`:
+
+1. Run `make puzzle DAY=N` and read every "Your puzzle answer was `X`" in `puzzle.md`: it is the proof
+   of an accepted part (the leaderboard behind `make status` lags up to 15 minutes, see below).
+2. For each accepted part, the `real` case of `TestPartP` has `want:` the accepted answer (same type
+   as the example wants: number or string). Unsolved parts keep `want: nil`.
+3. `make test DAY=N`: all accepted parts pass, including `real`.
+4. `make bench DAY=N PART=P` for each accepted part (both: `make bench DAY=N`). Never an unsolved part.
+5. `make status`, then `make readme`. If `make status` still shows fewer stars than `puzzle.md` has
+   accepted answers (leaderboard cache, at most one read per 15 minutes; never bypass it), set the
+   day's count in `.aoc/stars.json` by hand to the number of accepted answers and run `make readme`
+   again.
+6. Commit the sources, tests, `bench.json`, the day README, the root `README.md` and `.aoc/stars.json`
+   together, then push (see AGENTS.md → Git). Message `day N: <Title>`, `(part 1)` if half-solved.
+
+Also check the other committed days while at it: a `real` case still at `nil` for an accepted part is
+the most common leftover.
 
 Do not touch `solution.go` beyond what the template created. Do not describe the solution approach.
 Do not summarise the puzzle unless asked (the owner reads it themselves).
