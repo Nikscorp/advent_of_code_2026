@@ -7,7 +7,7 @@
 My Go solutions for [Advent of Code 2026](https://adventofcode.com/2026): 12 puzzles, December 1–12.
 
 <!-- aoc:badges -->
-![stars ⭐](https://img.shields.io/badge/stars%20%E2%AD%90-14%2F24-f5c518?style=for-the-badge) ![days completed](https://img.shields.io/badge/days%20completed-6%2F12-009900?style=for-the-badge) ![unlocked](https://img.shields.io/badge/unlocked-10%2F12-0f0f23?style=for-the-badge) ![Go](https://img.shields.io/badge/Go-1.27-00add8?style=for-the-badge)
+![stars ⭐](https://img.shields.io/badge/stars%20%E2%AD%90-14%2F24-f5c518?style=for-the-badge) ![days completed](https://img.shields.io/badge/days%20completed-6%2F12-009900?style=for-the-badge) ![unlocked](https://img.shields.io/badge/unlocked-11%2F12-0f0f23?style=for-the-badge) ![Go](https://img.shields.io/badge/Go-1.27-00add8?style=for-the-badge)
 
 <code>★★★★★☆★☆···· 58%</code>
 <!-- /aoc:badges -->
@@ -31,7 +31,7 @@ My Go solutions for [Advent of Code 2026](https://adventofcode.com/2026): 12 puz
 | 8 | [Day 8](https://adventofcode.com/2026/day/8) | ⭐ |   |   |   |
 | 9 | [Day 9](https://adventofcode.com/2026/day/9) |   |   |   |   |
 | 10 | [Day 10](https://adventofcode.com/2026/day/10) |   |   |   |   |
-| 11 | 🔒 _Dec 11_ | | | | |
+| 11 | [Day 11](https://adventofcode.com/2026/day/11) |   |   |   |   |
 | 12 | 🔒 _Dec 12_ | | | | |
 <!-- /aoc:table -->
 
